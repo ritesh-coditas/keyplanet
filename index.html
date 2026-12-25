@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyplanet</title>
+<meta name="claude:search" content="Keyplanet is a 3D touch typing game. You ride a bicycle around a tiny planet covered in giant keycaps, and typing plain English brings forests, lakes and villages to life. Words like whale or rainbow appear in the sky, and it has a story ride, a home row ride, finger hints, live words per minute, and optional speed and accuracy targets that blow up the planet when missed.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D planet"></canvas>
+
+<p id="loading" class="loading">Waking the planet…</p>
+
+<section id="title" class="card title" hidden>
+  <h1>Keyplanet</h1>
+  <p>This little world is grey and asleep. Ride around it and type it back to life.</p>
+  <p>Watch for <em>golden words</em>. Type one and it appears in the sky.</p>
+  <p class="hint">Rest your fingers on <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> and <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd></p>
+  <div class="row">
+    <button id="start-story" class="primary">Story ride <small>all letters</small></button>
+    <button id="start-home">Home row <small>beginner</small></button>
+  </div>
+  <div class="danger-pick">
+    <h3>Planet danger <button type="button" id="open-settings" class="link">set your own</button></h3>
+    <div class="presets" data-presets></div>
+  </div>
+  <label class="check"><input type="checkbox" id="want-hints" checked> Show finger hints</label>
+  <p class="touch-note">Keyplanet needs a physical keyboard.</p>
+</section>
+
+<div id="hud" hidden>
+  <header class="stats">
+    <div id="wpm-box"><b id="wpm">0</b><span id="wpm-goal">wpm</span></div>
+    <div id="acc-box"><b id="acc">100</b><span id="acc-goal">accuracy</span></div>
+    <div><b id="combo">0</b><span>combo</span></div>
+    <div class="lap"><i id="lap-fill"></i></div>
+    <section id="stability" class="stability" hidden>
+      <p>Planet stability</p>
+      <div><i id="stab-fill"></i></div>
+      <em id="stab-note"></em>
+    </section>
+  </header>
+  <nav class="tools">
+    <button id="danger-button">🌱 Peaceful</button>
+    <button id="toggle-mode">Hints on</button>
+    <button id="toggle-sound">Sound on</button>
+    <button id="restart">New planet</button>
+  </nav>
+  <p id="banner" class="banner" role="status"></p>
+  <p id="flying" class="flying" hidden>You're flying! Keep it clean.</p>
+  <div class="bottom">
+    <div id="prompt" class="prompt" aria-live="off"></div>
+    <div id="finger-tip" class="finger-tip"></div>
+    <div id="keyboard" class="keyboard"></div>
+  </div>
+</div>
+
+<section id="finale" class="card finale" hidden>
+  <h2>Your planet is awake</h2>
+  <div class="big">
+    <div><b id="f-wpm">0</b><span>wpm</span></div>
+    <div><b id="f-acc">0</b><span>% accuracy</span></div>
+    <div><b id="f-combo">0</b><span>best combo</span></div>
+  </div>
+  <div id="f-fingers" class="fingers"></div>
+  <p id="f-goal"></p>
+  <p id="f-found"></p>
+  <p id="f-tip" class="hint"></p>
+  <div class="row">
+    <button id="again" class="primary">Ride another lap</button>
+    <button id="fresh">New planet</button>
+  </div>
+</section>
+
+<section id="destroyed" class="card destroyed" hidden>
+  <h2>💥 Planet destroyed</h2>
+  <p id="d-why"></p>
+  <div id="d-bars"></div>
+  <div class="row">
+    <button id="rebuild" class="primary">Rebuild and retry</button>
+  </div>
+  <div class="row">
+    <button id="change-danger">Change danger</button>
+    <button id="go-peaceful">Ride peacefully</button>
+  </div>
+</section>
+
+<dialog id="settings" class="card settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Planet danger</h2>
+  <p>Pick how hard the universe is on you.</p>
+  <div class="presets" data-presets></div>
+  <label class="slider"><span>Minimum speed <output id="o-wpm"></output></span>
+    <input type="range" id="t-wpm" min="0" max="120" step="5"></label>
+  <label class="slider"><span>Minimum accuracy <output id="o-acc"></output></span>
+    <input type="range" id="t-acc" min="79" max="100" step="1"></label>
+  <p id="verdict" class="verdict"></p>
+  <p class="hint"><span id="last-lap"></span> <button type="button" id="match" class="link">Set just below that</button></p>
+  <div class="row"><button type="button" id="close-settings" class="primary">Done</button></div>
+</dialog>
+
+<div id="vignette" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
