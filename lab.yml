@@ -1,0 +1,13 @@
+version: 1
+name: keyplanet            # becomes keyplanet.coditas.net
+runtime: node22
+
+build:
+  # The game has no npm packages: three.js and the font load from a CDN.
+  install: node --version
+
+services:
+  web:
+    start: node serve.js
+    port: 5173             # the lab also sets PORT, which serve.js reads
+    healthcheck: /         # the game page, no login

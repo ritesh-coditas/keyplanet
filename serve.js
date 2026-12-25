@@ -7,7 +7,17 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const port = Number(process.env.PORT) || 5173;
 
 http.createServer((request, response) => {
-  const url = decodeURIComponent(request.url.split('?')[0]);
+  let url;
+  try {
+    url = decodeURIComponent(request.url.split('?')[0]);
+  } catch {
+    url = null;
+  }
+  // A badly formed address must not take the server down.
+  if (url === null || url.includes('\0')) {
+    response.writeHead(400).end();
+    return;
+  }
   const file = path.join(__dirname, url === '/' ? 'index.html' : url);
   const type = TYPES[path.extname(file)];
   if (!file.startsWith(__dirname + path.sep) || !type) {
